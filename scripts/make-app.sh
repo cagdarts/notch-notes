@@ -7,8 +7,8 @@ cd "$(dirname "$0")/.."
 
 APP_NAME="Notch Notes"
 BUNDLE_ID="app.notchnotes.NotchNotes"
-VERSION="1.0.0"
-BUILD_NUMBER="1"
+VERSION="1.0.1"
+BUILD_NUMBER="2"
 
 if [[ -n "${UNIVERSAL:-}" ]]; then
     swift build -c release --arch arm64 --arch x86_64

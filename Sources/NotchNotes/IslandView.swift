@@ -203,18 +203,20 @@ struct PinnedStrip: View {
     var body: some View {
         Button { model.open() } label: {
             HStack(spacing: 7) {
-                if let first = store.pinned.first {
-                    Image(systemName: "pin.fill")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(Palette.accent)
+                if let first = model.stripNotes.first {
+                    if first.pinned {
+                        Image(systemName: "pin.fill")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(Palette.accent)
+                    }
                     Text(first.text)
                         .font(.system(size: 12))
                         .foregroundStyle(Palette.text.opacity(0.88))
                         .lineLimit(1)
                         .truncationMode(.tail)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if store.pinned.count > 1 {
-                        Text("+\(store.pinned.count - 1)")
+                    if model.stripNotes.count > 1 {
+                        Text("+\(model.stripNotes.count - 1)")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Palette.secondary)
                     }

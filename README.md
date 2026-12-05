@@ -44,7 +44,7 @@ All versions are on the [Releases page](https://github.com/cagdarts/notch-notes/
 ## Features
 
 - **Quick capture from anywhere:** `⌥⇧N` opens and closes the island. `↩` saves, `⌘↩` saves and pins, and `esc` or a click outside closes it.
-- **Pinned strip:** the first pinned note shows under the notch, plus how many more are pinned.
+- **Strip under the notch:** the first pinned note shows under the notch, plus how many more are pinned. With nothing pinned, it shows your newest note. The eye turns it on and off.
 - **Tags:** write `#work` or `#idea` anywhere in a note. Tags show under each note and are saved in the file's front matter.
 - **Edit in place:** click a note to edit it. `↩` or clicking elsewhere saves, and `esc` cancels.
 - **Pin and delete:** use the pin next to each note, or the trash button that appears on hover. Deleted notes go to the macOS Trash.

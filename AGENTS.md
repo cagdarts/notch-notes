@@ -72,7 +72,7 @@ The app makes no network connections. If a feature ever does, update `PRIVACY.md
   - Right wing: open/close chevron.
   - Both are 22 pt gray-white circles. No `+` button, no yellow chevron.
   - The user asked for a menu bar icon too (2026-12-04). Keep its menu in step with the top row's right-click menu.
-- The strip under the notch shows the first pinned note plus "+n". It is hidden when nothing is pinned or the eye is off. It has no empty-state text.
+- The strip under the notch shows the first pinned note plus "+n". With nothing pinned it shows the newest note (no icon) plus "+n". It is hidden when there are no notes or the eye is off. It has no empty-state text.
 - The open panel is 520 pt wide. Height is user-set with the bottom grip (200–660 pt, default 360, double-click resets).
   - With zero notes the panel is compact: header plus input only, no list or grip.
   - No hashtag suggestion chips. Inline `#tags` in the text still work.

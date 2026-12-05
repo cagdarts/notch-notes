@@ -51,8 +51,11 @@ final class IslandModel: ObservableObject {
         store.notes.isEmpty ? geometry.topHeight + compactBodyHeight : openHeight
     }
 
-    /// The strip under the notch is shown only when there is a pinned note to show.
-    var showsStrip: Bool { !hidesCollapsedNotes && !store.pinned.isEmpty }
+    /// Notes the strip under the notch shows: the pinned ones, or the newest notes when nothing is pinned.
+    var stripNotes: [Note] { store.pinned.isEmpty ? store.sorted : store.pinned }
+
+    /// The strip under the notch is shown whenever there is a note and the eye is on.
+    var showsStrip: Bool { !hidesCollapsedNotes && !store.notes.isEmpty }
 
     func toggleCollapsedPrivacy() {
         withAnimation(Self.spring) { hidesCollapsedNotes.toggle() }
