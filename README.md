@@ -51,7 +51,8 @@ All versions are on the [Releases page](https://github.com/cagdarts/notch-notes/
 - **Pin and delete:** use the pin next to each note, or the trash button that appears on hover. Deleted notes go to the macOS Trash.
 - **Resizable:** drag the grip at the bottom to set the height (double-click resets it).
 - **Every screen:** each display gets its own island. Screens without a notch get a small pill under the menu bar. `⌥⇧N` opens the island on the screen you're using, and **Show On** picks which screens have one.
-- **Menu bar icon:** open/close, Open Notes Folder, Reset Height, Show On, Open at Login and Quit. Right-clicking the island's top row shows the same menu.
+- **Hide in Screen Sharing:** keeps the island out of screen sharing (Teams, Zoom, Meet, including in the browser), recordings and screenshots, while you still see it on your Mac. It is on by default; turn it off from the menu bar icon when you want the island in a screenshot.
+- **Menu bar icon:** open/close, Open Notes Folder, Reset Height, Show On, Hide in Screen Sharing, Open at Login and Quit. Right-clicking the island's top row shows the same menu.
 - **Works with other apps:** other tools can edit `~/Notes/Notch/` too. The island reloads the folder every time it opens.
 
 ## Privacy

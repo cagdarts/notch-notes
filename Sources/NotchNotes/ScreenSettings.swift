@@ -4,6 +4,12 @@ import AppKit
 /// keeps its setting when it is unplugged and plugged back in. New screens are on by default.
 final class ScreenSettings: ObservableObject {
     private static let key = "hiddenScreens"
+    private static let captureKey = "hidesFromScreenCapture"
+
+    /// Keep the island out of screen sharing, recordings and screenshots (window sharing type .none).
+    @Published var hidesFromScreenCapture: Bool {
+        didSet { UserDefaults.standard.set(hidesFromScreenCapture, forKey: Self.captureKey) }
+    }
 
     /// Names of screens the user turned off.
     @Published private(set) var hidden: Set<String>
@@ -12,6 +18,8 @@ final class ScreenSettings: ObservableObject {
 
     init() {
         hidden = Set(UserDefaults.standard.stringArray(forKey: Self.key) ?? [])
+        // On by default: notes stay private when the screen is shared.
+        hidesFromScreenCapture = UserDefaults.standard.object(forKey: Self.captureKey) as? Bool ?? true
         refresh()
     }
 

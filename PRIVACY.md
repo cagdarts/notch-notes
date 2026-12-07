@@ -31,6 +31,13 @@ location, camera or microphone access. The global shortcut (⌥⇧N) uses the st
 hot key API, which needs no permission. **Open at Login** uses the system's Login Items
 list, which you can manage in System Settings → General → Login Items.
 
+## Screen sharing
+
+With **Hide in Screen Sharing** on (the default), macOS keeps the island out of screen sharing, recordings and
+screenshots, so the people you share your screen with don't see your notes. The menu bar icon
+itself may still appear, because macOS draws the menu bar. To be completely sure, share a single
+window or browser tab instead of your whole screen.
+
 ## Removing everything
 
 Quit the app, delete **Notch Notes.app**, and delete `~/Notes/Notch/` if you no longer want

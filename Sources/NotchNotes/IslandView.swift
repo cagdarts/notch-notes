@@ -142,6 +142,7 @@ struct TopBar: View {
                     }
                 }
             }
+            Toggle("Hide in Screen Sharing", isOn: $screens.hidesFromScreenCapture)
             Toggle("Open at Login", isOn: Binding(
                 get: { LoginItem.isEnabled },
                 set: { LoginItem.set($0) }

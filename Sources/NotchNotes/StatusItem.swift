@@ -58,6 +58,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             menu.addItem(showOn)
         }
 
+        add(to: menu, "Hide in Screen Sharing", #selector(captureAction)).state = screens.hidesFromScreenCapture ? .on : .off
         add(to: menu, "Open at Login", #selector(loginAction)).state = LoginItem.isEnabled ? .on : .off
 
         menu.addItem(.separator())
@@ -74,6 +75,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     @objc private func toggleAction() { toggle() }
     @objc private func folderAction() { openFolder() }
     @objc private func resetAction() { resetHeight() }
+    @objc private func captureAction() { screens.hidesFromScreenCapture.toggle() }
     @objc private func loginAction() { LoginItem.set(!LoginItem.isEnabled) }
     @objc private func quitAction() { NSApp.terminate(nil) }
 

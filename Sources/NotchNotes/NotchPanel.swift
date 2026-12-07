@@ -70,6 +70,10 @@ final class NotchPanelController {
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
         panel.isMovable = false
         panel.hidesOnDeactivate = false
+        // "Hide in Screen Sharing": other apps can't capture the window, but it still shows on this Mac.
+        screens.$hidesFromScreenCapture
+            .sink { [weak panel] hidden in panel?.sharingType = hidden ? .none : .readOnly }
+            .store(in: &cancellables)
         panel.becomesKeyOnlyIfNeeded = false
         panel.ignoresMouseEvents = true
         panel.onCancel = { [weak model] in model?.escape() }

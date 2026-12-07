@@ -18,7 +18,8 @@ swift scripts/make-icon.swift .               # redraw Resources/AppIcon.icns
 - Only one copy runs at a time (bundle-ID check in `main.swift`). The bare debug binary has no bundle ID, so it can run alongside the installed app, and you get two islands.
 - Quit the app from the menu bar icon, or by right-clicking the top row, and choosing **Quit Notch Notes**.
 - There are no tests. Verify with `swift build` and by launching the app.
-- Screenshots usually fail because this machine has no Screen Recording permission. Check the window with `CGWindowListCopyWindowInfo` (owner "Notch Notes", layer 27), then ask the user to look.
+- Screenshots work with `screencapture -x -R x,y,w,h` (CG coordinates). With **Hide in Screen Sharing** on, the island is left out of every capture: turn it off (`defaults write app.notchnotes.NotchNotes hidesFromScreenCapture -bool false`, relaunch) to screenshot it.
+- Previously screenshots failed here because this machine had no Screen Recording permission. Check the window with `CGWindowListCopyWindowInfo` (owner "Notch Notes", layer 27), then ask the user to look.
 
 ## Releasing
 
@@ -46,7 +47,7 @@ The app makes no network connections. If a feature ever does, update `PRIVACY.md
 | `main.swift` | Single-instance guard, `.accessory` activation policy, run loop |
 | `AppDelegate.swift` | One `IslandModel` + `NotchPanelController` per screen (by display ID), sharing one `NoteStore`; adds/removes islands on screen changes, keeps only one open, syncs the privacy eye; registers the ⌥⇧N hotkey |
 | `HotKey.swift` | Carbon `RegisterEventHotKey` (no Accessibility permission needed) |
-| `ScreenSettings.swift` | Which screens show an island (UserDefaults `hiddenScreens`, by screen name; new screens on; the last shown screen can't be turned off) |
+| `ScreenSettings.swift` | Which screens show an island (UserDefaults `hiddenScreens`, by screen name; new screens on; the last shown screen can't be turned off), and **Hide in Screen Sharing** (UserDefaults `hidesFromScreenCapture`, default on; sets each panel's `sharingType` to `.none`) |
 | `StatusItem.swift` | Menu bar icon (`note.text`); its menu mirrors the top row's right-click menu plus open/close |
 | `LoginItem.swift` | "Open at Login" via `SMAppService.mainApp`; opens Login Items settings if approval is needed |
 | `NotchGeometry.swift` | Notch width/height from `NSScreen.safeAreaInsets` / `auxiliaryTop*Area`; pill fallback on screens without a notch |
