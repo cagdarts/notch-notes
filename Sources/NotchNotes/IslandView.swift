@@ -384,7 +384,7 @@ struct NoteRow: View {
                         .textFieldStyle(.plain)
                         .font(.system(size: 14))
                         .foregroundStyle(Palette.text)
-                        .lineLimit(1...8)
+                        .fixedSize(horizontal: false, vertical: true)  // grow with the text; the list scrolls, not the field
                         .focused($editFocused)
                         .onSubmit { model.commitEdit() }
                         .onAppear { DispatchQueue.main.async { editFocused = true } }

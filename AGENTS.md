@@ -77,8 +77,8 @@ The app makes no network connections. If a feature ever does, update `PRIVACY.md
 - The open panel is 520 pt wide. Height is user-set with the bottom grip (200–660 pt, default 360, double-click resets).
   - With zero notes the panel is compact: header plus input only, no list or grip.
   - No hashtag suggestion chips. Inline `#tags` in the text still work.
-- Shortcuts: ⌥⇧N toggles from anywhere (launching the app again from Spotlight/Finder also opens it), ↩ saves, ⌘↩ saves and pins, esc or a click outside closes.
-- Click a note in the list to edit it inline (text plus `#tags`). ↩ or clicking elsewhere saves; esc cancels the edit (a second esc closes). Emptying the text cancels rather than deletes. Esc goes through `IslandModel.escape()`, which handles each key event once.
+- Shortcuts: ⌥⇧N toggles from anywhere (launching the app again from Spotlight/Finder also opens it), ↩ saves, ⇧↩ inserts a new line (`NotchPanel.sendEvent`), ⌘↩ saves and pins, esc or a click outside closes.
+- Click a note in the list to edit it inline (text plus `#tags`). ↩ or clicking elsewhere saves; esc cancels the edit (a second esc closes). Emptying the text cancels rather than deletes. The edit field has no line limit (a capped vertical TextField does not scroll with the mouse wheel); the list scrolls instead. Esc goes through `IslandModel.escape()`, which handles each key event once.
 - The user prefers minimal chrome. Remove empty states and helper rows rather than adding them.
 - Accent color is `#FFD60A`, used for the pin, Save button and icon background.
 

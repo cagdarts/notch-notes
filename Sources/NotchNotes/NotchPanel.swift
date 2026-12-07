@@ -14,6 +14,17 @@ final class NotchPanel: NSPanel {
         onCancel?()
     }
 
+    /// ⇧↩ adds a new line in the text being typed; a plain ↩ still saves.
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, event.keyCode == 36 || event.keyCode == 76,
+           event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .shift,
+           let editor = firstResponder as? NSTextView {
+            editor.insertNewlineIgnoringFieldEditor(nil)
+            return
+        }
+        super.sendEvent(event)
+    }
+
     /// The app has no Edit menu (no Dock icon, no menu bar), so the standard editing
     /// shortcuts are routed here to the focused text field.
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
